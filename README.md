@@ -33,3 +33,28 @@ packages:
 3. Create *and activate* an environment using uv.
 4. Install the packages used for this week [using the requirements.txt file](https://docs.astral.sh/uv/guides/migration/pip-to-project/#requirements-files) (with `uv pip install -r requirements.txt`). Or, use an existing environment with the above minimum configuration. *Tip: Start with an empty environment and use the requirements.txt option to build the same environment used by the autograder.*
 5. Edit your repository, commit as you go, and push your changes to your fork.
+
+## GroupEstimate demo app
+
+The Streamlit app uses a fitted `GroupEstimate` model saved as
+`group_estimate_model.pickle`. The included training data is synthetic and
+illustrative; its scores are not real coffee-review data.
+
+To recreate the model and run the app locally:
+
+```bash
+python train_model.py
+streamlit run app.py
+```
+
+### Deployment
+
+Deployment URL: **Pending deployment.** After deploying this repository with
+[Streamlit Community Cloud](https://share.streamlit.io/), add the public app
+URL here.
+
+To deploy, create a new app in Streamlit Community Cloud, select this GitHub
+repository and the `main` branch, and set `app.py` as the app file. The
+`group_estimate_model.pickle` file must be committed to the repository so the
+deployed app can load it. If you regenerate the model, run `python train_model.py`
+and commit the updated pickle.
