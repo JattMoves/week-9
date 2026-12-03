@@ -28,10 +28,10 @@ MODEL_PATH = Path(__file__).with_name("group_estimate_model.pickle")
 
 def main():
     reviews = pd.DataFrame(DEMO_REVIEWS, columns=["country", "roast", "rating"])
-    model = GroupEstimate(estimate="mean").fit(
-        reviews[["country", "roast"]],
-        reviews["rating"],
-    )
+    features = reviews[["country", "roast"]]
+    model = GroupEstimate(estimate="mean")
+    model.fit(features, reviews["rating"])
+    model.feature_names = list(features.columns)
 
     with MODEL_PATH.open("wb") as model_file:
         pickle.dump(model, model_file)
